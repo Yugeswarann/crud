@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block start %}
+
+<div class="container mt-5">
+  <form action="" method="GET">
+    <div class="mx-auto col-6">
+      <div class="form-group">
+        <label for="search">Search Food</label>
+        <input name="search" type="text" class="form-control" id="search" placeholder="Enter recipe name...">
+      </div>
+      <button type="submit" class="btn btn-primary mt-2">Search</button>
+    </div>
+     <div class="mt-4">
+    <a href="{% url 'recipes' %}" class="btn btn-secondary">← Order Recipes</a>
+  </div>
+  </form>
+
+  <table class="table table-bordered mt-5">
+    <thead class="thead-dark">
+      <tr>
+        <th>#</th>
+        <th>Recipe Name</th>
+        <th>Description</th>
+        <th>Image</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for recipe in recipes %}
+        <tr>
+          <td>{{ forloop.counter }}</td>
+          <td>{{ recipe.recipe_name }}</td>
+          <td>{{ recipe.recipe_description }}</td>
+          <td>
+            <img src="/media/{{ recipe.recipe_image }}" style="height: 100px;" alt="{{ recipe.recipe_name }}">
+          </td>
+          <td>
+            <a href="{% url 'delete_recipe' recipe.id %}"class="btn btn-danger btn-sm ">Delete</a>
+            <!-- <a href="{% url 'delete_recipe' recipe.id %}" class="btn btn-danger btn-sm">Delete</a> -->
+            <a href="/update_recipe/{{ recipe.id }}" class="btn btn-success btn-sm">Update</a>
+          </td>
+        </tr>
+      {% empty %}
+        <tr>
+          <td colspan="5" class="text-center">No recipes found.</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+{% endblock %}
